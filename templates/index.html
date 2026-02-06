@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>House Price Prediction</h1>
+            <p>Enter property details for price estimation</p>
+        </header>
+
+        <main class="main-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Predict House Price</h2>
+                </div>
+
+                <form id="predictionForm" action="/predict" method="post">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <div class="label-wrapper">
+                                <label for="area">Area (sq ft)</label>
+                                <span class="range-value" id="areaValue">2000</span>
+                            </div>
+                            <input type="range" id="area" name="area" min="500" max="5000" value="2000" step="10" required>
+                            <div class="range-limits">
+                                <span>500</span>
+                                <span>5000</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrapper">
+                                <label for="bedrooms">Bedrooms</label>
+                                <span class="range-value" id="bedroomsValue">3</span>
+                            </div>
+                            <input type="range" id="bedrooms" name="bedrooms" min="1" max="6" value="3" required>
+                            <div class="range-limits">
+                                <span>1</span>
+                                <span>6</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrapper">
+                                <label for="bathrooms">Bathrooms</label>
+                                <span class="range-value" id="bathroomsValue">2</span>
+                            </div>
+                            <input type="range" id="bathrooms" name="bathrooms" min="1" max="5" value="2" required>
+                            <div class="range-limits">
+                                <span>1</span>
+                                <span>5</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrapper">
+                                <label for="floors">Floors</label>
+                                <span class="range-value" id="floorsValue">2</span>
+                            </div>
+                            <input type="range" id="floors" name="floors" min="1" max="3" value="2" required>
+                            <div class="range-limits">
+                                <span>1</span>
+                                <span>3</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-wrapper">
+                                <label for="yearbuilt">Year Built</label>
+                                <span class="range-value" id="yearbuiltValue">2000</span>
+                            </div>
+                            <input type="range" id="yearbuilt" name="yearbuilt" min="1900" max="2024" value="2000" step="1" required>
+                            <div class="range-limits">
+                                <span>1900</span>
+                                <span>2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-grid">
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <select id="location" name="location" required>
+                                <option value="0">Downtown</option>
+                                <option value="1" selected>Suburban</option>
+                                <option value="2">Rural</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="condition">Condition</label>
+                            <select id="condition" name="condition" required>
+                                <option value="0">Excellent</option>
+                                <option value="1" selected>Good</option>
+                                <option value="2">Fair</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="garage">Garage</label>
+                            <select id="garage" name="garage" required>
+                                <option value="1" selected>Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">
+                        <span class="btn-text">Predict Price</span>
+                        <div class="loading hidden"></div>
+                    </button>
+                </form>
+
+                <div class="result-container">
+                    <h3>Estimated Price</h3>
+                    <div class="prediction-result" id="predictionResult">
+                        {% if prediction_text %}
+                            <p class="price">{{ prediction_text }}</p>
+                        {% else %}
+                            <p class="placeholder">Fill form and predict</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>House Price Prediction System © 2024</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
